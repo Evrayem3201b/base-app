@@ -1,8 +1,9 @@
 import { StyleSheet } from 'react-native';
 import { Text, View } from '@/components/Themed';
 import AuthForm from '@/components/auth/AuthForm';
+import {apiClient} from '../../../api/src/lib/api-client';
 
-export default function TabOneScreen() {
+export default async function TabOneScreen() {
   return (
     <View style={styles.container}>
       <Text>Hello, You are logged in!</Text>

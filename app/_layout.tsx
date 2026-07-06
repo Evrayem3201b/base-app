@@ -38,10 +38,13 @@ export default function RootLayout() {
     return <ActivityIndicator />;
   }
 
-  return <RootLayoutNav isAuthenticated={!!session} />;
+  const isAuthenticated = !!session;
+  const isAdmin = isAuthenticated && (session.user as any).role === 'admin';
+
+  return <RootLayoutNav isAuthenticated={isAuthenticated} isAdmin={isAdmin} />;
 }
 
-function RootLayoutNav({ isAuthenticated }: { isAuthenticated: boolean }) {
+function RootLayoutNav({ isAuthenticated, isAdmin }: { isAuthenticated: boolean; isAdmin: boolean }) {
   const colorScheme = useColorScheme();
 
   return (
@@ -50,6 +53,10 @@ function RootLayoutNav({ isAuthenticated }: { isAuthenticated: boolean }) {
         <Stack.Protected guard={isAuthenticated}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
+        </Stack.Protected>
+
+        <Stack.Protected guard={isAdmin}>
+          <Stack.Screen name="(admin)" options={{ headerShown: false }} />
         </Stack.Protected>
 
         <Stack.Protected guard={!isAuthenticated}>
