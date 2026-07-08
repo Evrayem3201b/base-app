@@ -8,6 +8,8 @@ import { ActivityIndicator } from 'react-native';
 import { useColorScheme } from '@/components/useColorScheme';
 import { authClient } from '@/lib/auth/auth-client';
 
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+
 export {
   ErrorBoundary,
 } from 'expo-router';
@@ -46,8 +48,10 @@ export default function RootLayout() {
 
 function RootLayoutNav({ isAuthenticated, isAdmin }: { isAuthenticated: boolean; isAdmin: boolean }) {
   const colorScheme = useColorScheme();
+  const queryClient = new QueryClient();
 
   return (
+    <QueryClientProvider client={queryClient}>
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack>
         <Stack.Protected guard={isAuthenticated}>
@@ -64,5 +68,6 @@ function RootLayoutNav({ isAuthenticated, isAdmin }: { isAuthenticated: boolean;
         </Stack.Protected>
       </Stack>
     </ThemeProvider>
+    </QueryClientProvider>
   );
 }

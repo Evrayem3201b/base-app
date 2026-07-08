@@ -19,18 +19,30 @@ export default function DeleteAccountButton() {
   }
 
   async function handleDelete() {
-    
-      const result = await authClient.deleteUser({ password });
-  console.log("RAW DELETE RESULT:", JSON.stringify(result, null, 2));
+  try {
+    const { error } = await authClient.deleteUser({ password });
 
-  if (result.error) {
-    Alert.alert("Error", result.error.message ?? "Could not delete account.");
-    return;
+    if (error) {
+      Alert.alert(
+        "Delete Failed",
+        error.message || "Unable to delete your account. Please try again."
+      );
+      return;
+    }
+
+    setModalVisible(false);
+
+    // Better Auth will clear the session automatically.
+    // Your auth listener/root layout should redirect to the auth screens.
+  } catch (err) {
+    // console.error("Failed to delete account:", err);
+
+    Alert.alert(
+      "Unexpected Error",
+      "Something went wrong while deleting your account. Please try again."
+    );
   }
-      setModalVisible(false);
-      // session clears automatically; root layout redirects to (auth)
-    
-  }
+}
 
   return (
     <>

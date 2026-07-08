@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Text, TextInput, View, StyleSheet, TextInputProps, TouchableOpacity } from "react-native";
+import { Ionicons } from '@react-native-vector-icons/ionicons';
 
 interface AuthInputProps extends TextInputProps {
   label: string;
